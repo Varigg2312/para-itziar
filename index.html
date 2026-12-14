@@ -63,6 +63,13 @@ body:not(.loose) #pack{animation:nudge 3.2s ease-in-out infinite}
 
 .band{padding:clamp(52px,9vw,96px) max(5vw,20px)}
 .in{max-width:1000px;margin:auto}
+#songs{background:#ffc9df}#songs p{max-width:52ch;margin-top:14px;font-size:18px}
+.cubes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:22px 32px;margin-top:40px}
+.cubes a{display:flex;align-items:center;gap:20px;color:inherit;text-decoration:none;min-height:64px}
+.cubes b{flex:none;display:grid;place-items:center;width:58px;height:58px;font:400 17px/1 "Dela Gothic One",sans-serif;background:var(--c);border:4px solid #fff;box-shadow:2px 2px 0 var(--ink),4px 4px 0 var(--ink),6px 6px 0 var(--ink);transform:rotate(var(--r))}
+.cubes a:nth-child(3n+1){--c:#8fe3d0;--r:-4deg}.cubes a:nth-child(3n+2){--c:var(--yel);--r:3deg}.cubes a:nth-child(3n){--c:#c9b3ff;--r:-2deg}
+.cubes strong{display:block;font-size:18px;line-height:1.25}
+.cubes a:hover strong,.cubes a:focus-visible strong{text-decoration:underline;text-underline-offset:4px}.cubes a:focus-visible{outline:3px solid var(--ink);outline-offset:6px}
 #list{background:var(--ink);color:#fff}
 .band h2{font-size:clamp(30px,6vw,46px)}
 .sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px clamp(32px,6vw,80px);margin-top:36px}
@@ -128,11 +135,29 @@ li span:last-child{flex:none;color:#c9c1d8;text-align:right}
 </section>
 
 <div id="after" hidden>
+  <section id="songs" class="band"><div class="in">
+    <h2>Doce meses, doce canciones</h2>
+    <p>Melanie Martinez sale cuatro veces. No es un fallo, es que sé a quién le estoy regalando esto. Toca una y se abre en Spotify.</p>
+    <div class="cubes">
+      <a href="https://open.spotify.com/track/6wNeKPXF0RDKyvfKfri5hf" target="_blank" rel="noopener"><b>ene</b><span><strong>Dollhouse</strong>Melanie Martinez</span></a>
+      <a href="https://open.spotify.com/track/3uSN0SuaW9gMtWGUK7FPup" target="_blank" rel="noopener"><b>feb</b><span><strong>TOTO DE LOCA</strong>Metrika</span></a>
+      <a href="https://open.spotify.com/track/2L9N0zZnd37dwF0clgxMGI" target="_blank" rel="noopener"><b>mar</b><span><strong>ceilings</strong>Lizzy McAlpine</span></a>
+      <a href="https://open.spotify.com/track/4DpNNXFMMxQEKl7r0ykkWA" target="_blank" rel="noopener"><b>abr</b><span><strong>Play Date</strong>Melanie Martinez</span></a>
+      <a href="https://open.spotify.com/track/2nsGoKzYmhYrvxijOf70Sa" target="_blank" rel="noopener"><b>may</b><span><strong>GOLFAS DE VERDAD</strong>l0rna</span></a>
+      <a href="https://open.spotify.com/track/2XBPRlrllcXr790bNLJwjS" target="_blank" rel="noopener"><b>jun</b><span><strong>Lip Combo</strong>Metrika, D.Basto y l0rna</span></a>
+      <a href="https://open.spotify.com/track/5nHTLEJ10zaqdnKqLriah4" target="_blank" rel="noopener"><b>jul</b><span><strong>Carousel</strong>Melanie Martinez</span></a>
+      <a href="https://open.spotify.com/track/6vxRfzTb3I2gzEj1oSgBR5" target="_blank" rel="noopener"><b>ago</b><span><strong>MARIMANDONA</strong>l0rna y Rico Rosa</span></a>
+      <a href="https://open.spotify.com/track/6uvh0In7u1Xn4HgxOfAn8O" target="_blank" rel="noopener"><b>sep</b><span><strong>Matilda</strong>Harry Styles</span></a>
+      <a href="https://open.spotify.com/track/052vSBPxqdmYRDlkSPiavc" target="_blank" rel="noopener"><b>oct</b><span><strong>Cry Baby</strong>Melanie Martinez</span></a>
+      <a href="https://open.spotify.com/track/4l0RmWt52FxpVxMNni6i63" target="_blank" rel="noopener"><b>nov</b><span><strong>you broke me first</strong>Tate McRae</span></a>
+      <a href="https://open.spotify.com/track/5qRKJ8qXfE3s0uTlffenmg" target="_blank" rel="noopener"><b>dic</b><span><strong>Vas a Cuidarme</strong>Metrika y D.Basto</span></a>
+    </div>
+  </div></section>
   <section id="list" class="band"><div class="in">
     <h2>Lo que suena este año</h2>
     <div class="sides">
       <div><h3>Cara A: lo que te llevas</h3><ul>
-        <li><span>Música sin anuncios</span><span>12 meses</span></li>
+        <li><span>Melanie Martinez sin anuncios</span><span>12 meses</span></li>
         <li><span>Saltar todas las canciones que quieras</span><span>sin límite</span></li>
         <li><span>Descargarlas para cuando no haya cobertura</span><span>en el móvil</span></li>
         <li><span>Tu cuenta, tus listas y tus gustos</span><span>solo tuyos</span></li>
@@ -146,7 +171,7 @@ li span:last-child{flex:none;color:#c9c1d8;text-align:right}
     </div>
   </div></section>
   <section id="note" class="band">
-    <div class="card"><p>Meja:</p><p>Te regalo un año entero de música, para que tengas banda sonora para todo: lo bueno, lo malo y los viajes en coche.</p><p>Y cuando suene un temazo, me lo pasas.</p><p class="sign">Vari</p></div>
+    <div class="card"><p>Meja:</p><p>Te regalo un año entero de música: Melanie Martinez en bucle, Metrika y l0rna a todo volumen, y pop inglés del que te deja mirando por la ventana.</p><p>Y cuando suene un temazo, me lo pasas.</p><p class="sign">Vari</p></div>
     <button id="again" class="alt">Volver a envolverlo</button>
   </section>
 </div>
@@ -159,13 +184,13 @@ const say=(t,s,g)=>{$('t').textContent=t;$('s').textContent=s;$('go').textConten
 
 /* Musiquilla original, generada en el momento */
 const hz=m=>440*2**((m-69)/12);
-const chords=[[48,64,67,71,74],[45,60,64,67,72],[41,57,60,64,69],[43,59,62,67,71]],pat=[1,3,2,4,3,2,4,3];
-function tone(m,t,len,vol,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=hz(m);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(out);o.start(t);o.stop(t+len+.05)}
-function fill(){while(next<ac.currentTime+.4){const c=chords[(beat>>3)%4],i=beat%8;
-  if(i%4==0)tone(c[0],next,.9,.3,'triangle');
-  tone(c[pat[i]]+12,next,.5,.11,'triangle');
-  if(i==0)for(const n of c.slice(1))tone(n,next,2.1,.035,'sine');
-  beat++;next+=.27}}
+const bass=[45,41,48,40,45,41,40,45],up=[[60,64],[57,60],[55,64],[56,62],[60,64],[57,60],[56,62],[60,64]],
+tune=[76,0,81,0,79,76,77,0,81,0,79,77,76,0,79,0,84,79,80,0,83,0,80,76,81,0,84,0,83,81,77,0,81,0,84,81,83,0,80,0,76,80,81,0,0,0,0,0];
+function tone(m,t,len,vol){for(const [k,v,l] of [[1,1,1],[4,.22,.35],[6.3,.07,.15]]){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=hz(m)*k;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol*v,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+len*l);o.connect(g).connect(out);o.start(t);o.stop(t+len*l+.05)}}
+function fill(){while(next<ac.currentTime+.4){const i=beat%48,c=Math.floor(i/6),s=i%6;
+  if(s==0)tone(bass[c]+12,next,1.6,.2);else if(s%2==0)for(const n of up[c])tone(n+12,next,.9,.06);
+  if(tune[i])tone(tune[i]+12,next,1.5,.2);
+  beat++;next+=.21}}
 function play(on){B.toggle('play',on);$('snd').textContent=on?'Pausar':'Darle al play';clearInterval(timer);
   try{if(on){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=.7;out.connect(ac.destination)}
     ac.resume();next=Math.max(next,ac.currentTime+.1);fill();timer=setInterval(fill,120)}else if(ac)ac.suspend()}catch(e){}}
@@ -179,8 +204,8 @@ function confetti(){if(calm)return;const cols=['#ff6fa5','#2438d6','#ffd43b','#f
 function go(){
   if(busy)return;
   if(step==0){step=1;busy=true;B.add('loose');say('Lazo fuera','Ahora el papel. Sin cuidado, que no hay que guardarlo.','Romper el papel');$('pack').setAttribute('aria-label','Romper el papel del regalo');setTimeout(()=>busy=false,calm?0:650)}
-  else if(step==1){step=2;B.add('open');say('Un año de Spotify','Te vienes a mi plan familiar. Doce meses de música, y pago yo.','Ver qué incluye');$('pack').setAttribute('aria-label','Pausar o poner la música');$('after').hidden=false;$('snd').hidden=false;play(true);setTimeout(confetti,calm?0:350)}
-  else $('list').scrollIntoView({behavior:calm?'auto':'smooth'})}
+  else if(step==1){step=2;B.add('open');say('Un año de Spotify','Te vienes a mi plan familiar. Doce meses de música, y pago yo.','Ver las canciones');$('pack').setAttribute('aria-label','Pausar o poner la música');$('after').hidden=false;$('snd').hidden=false;play(true);setTimeout(confetti,calm?0:350)}
+  else $('songs').scrollIntoView({behavior:calm?'auto':'smooth'})}
 $('go').onclick=go;
 $('snd').onclick=()=>play(!B.contains('play'));
 $('pack').onclick=()=>step<2?go():play(!B.contains('play'));
