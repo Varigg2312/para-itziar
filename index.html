@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Para Itziar</title>
-<meta name="claude:search" content="Un paquete de regalo digital para Itziar. Se toca para soltar el lazo y otra vez para romper el papel y descubrir la sorpresa. Colores planos y vivos, papel azul, lazo amarillo, animación y música. Tarjeta de regalo interactiva.">
+<meta name="claude:search" content="Un paquete de regalo digital para Itziar. Se tira del lazo, se arranca el papel a trozos y se gira un disco con el dedo para recorrer doce canciones, una por mes. Colores planos y vivos, papel azul, lazo amarillo, animación y música. Tarjeta de regalo interactiva.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Para Itziar">
 <meta property="og:description" content="Tienes un paquete sin abrir.">
@@ -59,11 +59,34 @@ button.alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px curre
 .open #tag{transform:translateY(400%) rotate(30deg);opacity:0;transition:transform .7s ease-in,opacity .2s .5s}
 body:not(.loose) #pack{animation:nudge 3.2s ease-in-out infinite}
 @keyframes nudge{0%,80%,100%{transform:none}84%,92%{transform:rotate(-2.5deg)}88%,96%{transform:rotate(2.5deg)}}
+.flap.torn{transform:var(--go);opacity:0;transition:transform .7s cubic-bezier(.3,0,.4,1),opacity .25s .45s}
+#bow{transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+body:not(.open) #pack{touch-action:none}
+body.grab #pack{animation:none!important}.grab #bow{transition:none}
+.snow{position:absolute;top:-16px;border-radius:50%;background:#fff;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--x),calc(100svh + 40px))}}
 .bit{position:absolute;left:50%;top:50%;pointer-events:none}
 
 .band{padding:clamp(52px,9vw,96px) max(5vw,20px)}
 .in{max-width:1000px;margin:auto}
-#songs{background:#ffc9df}#songs p{max-width:52ch;margin-top:14px;font-size:18px}
+#songs{--g:#ffc9df;background:var(--g);transition:background-color .5s;overflow:hidden}
+#dial{display:grid;justify-items:center;gap:26px;margin-top:44px}
+#turn{position:relative;width:min(88vw,440px);aspect-ratio:1}
+#plate{position:absolute;inset:0;border-radius:50%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#plate:active{cursor:grabbing}#plate:focus-visible{outline:4px solid var(--blue);outline-offset:6px}
+#plate svg{width:100%;height:100%;display:block;overflow:visible}
+#plate text{font:400 21px "Dela Gothic One",sans-serif;fill:#8d8499;text-anchor:middle;transition:fill .2s}#plate text.on{fill:#fff;font-size:29px}
+#pic{position:absolute;inset:29%;border-radius:50%;background:var(--yel);pointer-events:none;display:grid;place-items:center}
+#pic svg{width:74%;height:74%;overflow:visible}
+#pin{position:absolute;left:50%;top:-22px;width:40px;height:44px;margin-left:-20px;background:var(--blue);clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none}
+#now{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;max-width:520px;text-align:center}
+#now button{flex:none;width:52px;padding:0;font-size:24px}
+#now h3{color:inherit;font:400 clamp(22px,6vw,30px)/1.1 "Dela Gothic One",sans-serif;margin:0;text-wrap:balance}#now div{min-height:92px;display:grid;align-content:center;gap:6px}
+#songs #now p{margin:0}
+#open{display:inline-grid;place-items:center;min-height:52px;padding:0 28px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}
+#open:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.cubes b{transition:transform .3s cubic-bezier(.3,1.8,.5,1)}.cubes a.on b{transform:scale(1.18) rotate(0deg)}.cubes a.on strong{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+#note{position:relative;overflow:hidden}#songs p{max-width:52ch;margin-top:14px;font-size:18px}
 .cubes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:22px 32px;margin-top:40px}
 .cubes a{display:flex;align-items:center;gap:20px;color:inherit;text-decoration:none;min-height:64px}
 .cubes b{flex:none;display:grid;place-items:center;width:58px;height:58px;font:400 17px/1 "Dela Gothic One",sans-serif;background:var(--c);border:4px solid #fff;box-shadow:2px 2px 0 var(--ink),4px 4px 0 var(--ink),6px 6px 0 var(--ink);transform:rotate(var(--r))}
@@ -78,7 +101,7 @@ ul{list-style:none;margin:0;padding:0}
 li{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid #443b55}
 li span:last-child{flex:none;color:#c9c1d8;text-align:right}
 #note{background:var(--yel)}
-.card{max-width:620px;margin:auto;background:#fff;padding:clamp(28px,6vw,52px);transform:rotate(-1.5deg);box-shadow:12px 12px 0 #f0ae00;font:400 clamp(23px,5.4vw,29px)/1.35 "Gochi Hand",cursive;display:grid;gap:.7em}
+.card{position:relative;z-index:1;max-width:620px;margin:auto;background:#fff;padding:clamp(28px,6vw,52px);transform:rotate(-1.5deg);box-shadow:12px 12px 0 #f0ae00;font:400 clamp(23px,5.4vw,29px)/1.35 "Gochi Hand",cursive;display:grid;gap:.7em}
 .sign{text-align:right;font-size:1.3em}
 #again{display:block;margin:52px auto 0}
 @media(min-width:860px){
@@ -138,6 +161,14 @@ li span:last-child{flex:none;color:#c9c1d8;text-align:right}
   <section id="songs" class="band"><div class="in">
     <h2>Doce meses, doce canciones</h2>
     <p>Melanie Martinez sale cuatro veces. No es un fallo, es que sé a quién le estoy regalando esto. Toca una y se abre en Spotify.</p>
+    <div id="dial">
+      <div id="turn">
+        <div id="plate" tabindex="0" role="slider" aria-label="Gira el disco para elegir mes" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1"></div>
+        <div id="pic" aria-hidden="true"></div><i id="pin"></i>
+      </div>
+      <div id="now"><button id="prev" aria-label="Mes anterior">‹</button><div><h3 id="nt">Gira el disco</h3><p id="na"></p></div><button id="nxt" aria-label="Mes siguiente">›</button></div>
+      <a id="open" target="_blank" rel="noopener">Abrir en Spotify</a>
+    </div>
     <div class="cubes">
       <a href="https://open.spotify.com/track/6wNeKPXF0RDKyvfKfri5hf" target="_blank" rel="noopener"><b>ene</b><span><strong>Dollhouse</strong>Melanie Martinez</span></a>
       <a href="https://open.spotify.com/track/4KQgyrFCnQzZs2TSQNzYLR" target="_blank" rel="noopener"><b>feb</b><span><strong>Driving Brusco - Remix</strong>Metrika, D.Basto y l0rna</span></a>
@@ -187,13 +218,17 @@ const hz=m=>440*2**((m-69)/12);
 const bass=[45,41,48,40,45,41,40,45],up=[[60,64],[57,60],[55,64],[56,62],[60,64],[57,60],[56,62],[60,64]],
 tune=[76,0,81,0,79,76,77,0,81,0,79,77,76,0,79,0,84,79,80,0,83,0,80,76,81,0,84,0,83,81,77,0,81,0,84,81,83,0,80,0,76,80,81,0,0,0,0,0];
 function tone(m,t,len,vol){for(const [k,v,l] of [[1,1,1],[4,.22,.35],[6.3,.07,.15]]){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=hz(m)*k;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol*v,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+len*l);o.connect(g).connect(out);o.start(t);o.stop(t+len*l+.05)}}
-function fill(){while(next<ac.currentTime+.4){const i=beat%48,c=Math.floor(i/6),s=i%6;
-  if(s==0)tone(bass[c]+12,next,1.6,.2);else if(s%2==0)for(const n of up[c])tone(n+12,next,.9,.06);
-  if(tune[i])tone(tune[i]+12,next,1.5,.2);
-  beat++;next+=.21}}
+function note(b,t){const i=(b%48+48)%48,c=Math.floor(i/6),s=i%6;
+  if(s==0)tone(bass[c]+12,t,1.6,.2);else if(s%2==0)for(const n of up[c])tone(n+12,t,.9,.06);
+  if(tune[i])tone(tune[i]+12,t,1.5,.2)}
+function fill(){while(next<ac.currentTime+.4){note(beat,next);beat++;next+=.21}}
+function wake(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=.7;out.connect(ac.destination)}ac.resume()}
+function rip(){try{wake();const n=ac.sampleRate*.28,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0),o=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)*(Math.random()<.35?1:.25);
+  f.type='bandpass';f.frequency.value=2600+Math.random()*1200;f.Q.value=.6;g.gain.value=.5;o.buffer=b;o.connect(f).connect(g).connect(out);o.start()}catch(e){}}
+const buzz=n=>{try{navigator.vibrate?.(n)}catch(e){}};
 function play(on){B.toggle('play',on);$('snd').textContent=on?'Pausar':'Darle al play';clearInterval(timer);
-  try{if(on){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=.7;out.connect(ac.destination)}
-    ac.resume();next=Math.max(next,ac.currentTime+.1);fill();timer=setInterval(fill,120)}else if(ac)ac.suspend()}catch(e){}}
+  try{if(on){wake();next=Math.max(next,ac.currentTime+.1);fill();timer=setInterval(fill,120)}else if(ac)ac.suspend()}catch(e){}}
 
 function confetti(){if(calm)return;const cols=['#ff6fa5','#2438d6','#ffd43b','#fff','#15101f'],p=$('pack').getBoundingClientRect(),st=$('stage'),q=st.getBoundingClientRect();
   for(let i=0;i<54;i++){const e=document.createElement('i'),a=Math.random()*6.28,d=160+Math.random()*340,w=8+Math.random()*10;e.className='bit';
@@ -208,8 +243,71 @@ function go(){
   else $('songs').scrollIntoView({behavior:calm?'auto':'smooth'})}
 $('go').onclick=go;
 $('snd').onclick=()=>play(!B.contains('play'));
-$('pack').onclick=()=>step<2?go():play(!B.contains('play'));
-$('again').onclick=()=>{play(false);scrollTo(0,0);B.remove('open','loose');step=0;$('after').hidden=true;$('snd').hidden=true;$('pack').setAttribute('aria-label','Soltar el lazo del regalo');say('Mi Cuñaaa Cartameña 💕💕','Esto es para ti. Sí, tiene forma de disco. No, no es un disco.','Tirar del lazo')};
+
+/* Abrirlo con las manos: se tira del lazo y se arranca el papel por donde se toca */
+let from=null,skip=0;
+const flaps=[...document.querySelectorAll('.flap')];
+function tear(x,y){const q=$('pack').getBoundingClientRect(),u=(x-q.left)/q.width-.5,v=(y-q.top)/q.height-.5,
+    want=Math.abs(u)>Math.abs(v)?(u>0?'r':'l'):(v>0?'b':'t'),left=flaps.filter(f=>!f.classList.contains('torn'));
+  (left.find(f=>f.classList.contains(want))||left[0])?.classList.add('torn');rip();buzz(18);
+  if(left.length<2)go()}
+$('pack').onpointerdown=e=>{if(step<2){from=[e.clientX,e.clientY];$('pack').setPointerCapture(e.pointerId)}};
+$('pack').onpointermove=e=>{if(from&&step==0){B.add('grab');const x=e.clientX-from[0],y=e.clientY-from[1];$('bow').style.transform=`translate(${x*.8}px,${y*.8}px) rotate(${x*.12}deg)`}};
+$('pack').onpointerup=e=>{if(!from)return;const [a,b]=from,d=Math.hypot(e.clientX-a,e.clientY-b);from=null;B.remove('grab');$('bow').style.transform='';
+  if(d>24){skip=Date.now();if(step==1&&!busy)tear(a,b);else if(step==0&&d>60){buzz(25);go()}}};
+$('pack').onpointercancel=()=>{from=null;B.remove('grab');$('bow').style.transform=''};
+$('pack').onclick=e=>{if(Date.now()-skip<400)return;
+  if(step==2)play(!B.contains('play'));else if(step==1&&!busy&&e.detail)tear(e.clientX,e.clientY);else go()};
+
+/* El disco de los meses: girarlo mueve la caja de música */
+const K='#15101f',songs=[...document.querySelectorAll('.cubes a')].map(a=>({a,m:a.querySelector('b').textContent,t:a.querySelector('strong').textContent,w:a.querySelector('span').lastChild.textContent})),
+look=[ /* fondo, etiqueta, dibujo */
+['#ffc9df','#8fe3d0',`<path d="M12 48L50 14l38 34z" fill="#ff6fa5"/><path d="M20 48h60v40H20z" fill="#fff"/><path d="M43 62h15v26H43z" fill="#2438d6"/><path d="M26 56h11v11H26zM64 56h11v11H64z" fill="#ffd43b"/>`],
+['#ffe27a','#ff6fa5',`<circle cx="50" cy="50" r="36" fill="none" stroke="${K}" stroke-width="11"/><path d="M16 46h68v10H60l-5 28H45l-5-28H16z" fill="${K}"/><circle cx="50" cy="51" r="8" fill="#ffd43b"/>`],
+['#bfe6ff','#ffd43b',`<path d="M50 0v34" stroke="${K}" stroke-width="5"/><path d="M36 34h28l20 32H16z" fill="#2438d6"/><path d="M38 66a12 12 0 0 0 24 0z" fill="#fff"/><path d="M26 76l-8 16M50 84v14M74 76l8 16" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`],
+['#d9c9ff','#ffd43b',`<g transform="rotate(-10 50 50)"><rect x="16" y="16" width="68" height="68" rx="14" fill="#fff"/><path d="M34 38a7 7 0 1 0 .1 0M66 38a7 7 0 1 0 .1 0" fill="#ff6fa5" transform="translate(0 -7)"/><circle cx="50" cy="50" r="7" fill="${K}"/><circle cx="34" cy="66" r="7" fill="#ff6fa5"/><circle cx="66" cy="66" r="7" fill="#ff6fa5"/></g>`],
+['#b9efcb','#ffffff',`<ellipse cx="50" cy="86" rx="40" ry="10" fill="#1ea34d"/><path d="M42 86V10" stroke="${K}" stroke-width="6" stroke-linecap="round"/><path d="M44 10l38 15-38 16z" fill="#ff2e63"/><circle cx="68" cy="80" r="8" fill="#fff" stroke="${K}" stroke-width="3"/>`],
+['#ffb8b0','#8fe3d0',`<g transform="rotate(14 50 50)"><path d="M38 44V22l24-14v36z" fill="#ff2e63"/><path d="M34 42h32v18H34z" fill="#ffd43b"/><path d="M28 60h44v32H28z" fill="${K}"/></g>`],
+['#ffd0a8','#ffffff',`<path d="M8 40Q50-14 92 40z" fill="#ff6fa5"/><path d="M34 40Q40 10 50 13q10-3 16 27z" fill="#ffd43b"/><path d="M14 40v42M86 40v42M50 40v42" stroke="${K}" stroke-width="5"/><path d="M6 80h88v11H6z" fill="#2438d6"/><circle cx="32" cy="60" r="9" fill="#ff6fa5"/><circle cx="68" cy="66" r="9" fill="#ffd43b"/>`],
+['#ff9d8a','#ffd43b',`<path d="M8 14h84v54H48L28 90V68H8z" fill="#fff"/><text x="50" y="53" text-anchor="middle" font-family="Dela Gothic One,sans-serif" font-size="31" fill="#e0203f">#@!</text>`],
+['#cfe8a9','#c9b3ff',`<path d="M50 26Q30 12 8 20v60q22-8 42 6z" fill="#fff"/><path d="M50 26q20-14 42-6v60q-22-8-42 6z" fill="#e8e2f4"/><path d="M50 26v60" stroke="${K}" stroke-width="4"/><path d="M18 36q12-3 22 3M18 50q12-3 22 3M60 39q10-6 22-3M60 53q10-6 22-3" stroke="#2438d6" stroke-width="5" fill="none" stroke-linecap="round"/>`],
+['#b5dcff','#ff6fa5',`<path d="M50 6q32 38 32 56a32 32 0 0 1-64 0Q18 44 50 6z" fill="#2438d6"/><path d="M32 60a18 18 0 0 0 14 19" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>`],
+['#e3b9ee','#ffffff',`<path d="M46 88C-6 52 10 12 34 14q12 1 18 13l-9 15 13 12-12 14z" fill="#ff2e63"/><path d="M56 88c50-36 34-76 10-74q-6 1-9 8l-5 20 14 12-12 14z" fill="#d81b4f"/>`],
+['#c3c8ff','#8fe3d0',`<path d="M18 92V46a32 32 0 0 1 64 0v46l-11-10-10 10-11-10-11 10-10-10z" fill="#fff"/><circle cx="39" cy="46" r="6" fill="${K}"/><circle cx="62" cy="46" r="6" fill="${K}"/><ellipse cx="50" cy="62" rx="6" ry="8" fill="#ff6fa5"/>`]];
+$('plate').innerHTML='<svg viewBox="-200 -200 400 400"><circle r="198" fill="#15101f"/><g fill="none" stroke="#3a3248" stroke-width="1.5">'+[190,140,132,124,116,108,100,92].map(x=>`<circle r="${x}"/>`).join('')+'</g><g id="rot">'+songs.map((x,i)=>`<g transform="rotate(${i*30})"><text y="-156">${x.m}</text><circle cy="-120" r="4" fill="#8d8499"/></g>`).join('')+'</g></svg>';
+const words=[...$('rot').querySelectorAll('text')];
+let rot=0,cur=-1,tick=0,raf,grip=null,vel=0;
+function pick(i){if(i==cur)return;words[cur]?.classList.remove('on');songs[cur]?.a.classList.remove('on');cur=i;const x=songs[i],[g,c,d]=look[i];
+  words[i].classList.add('on');x.a.classList.add('on');$('songs').style.setProperty('--g',g);$('pic').style.background=c;$('pic').innerHTML=`<svg viewBox="0 0 100 100">${d}</svg>`;
+  if(!calm)$('pic').firstChild.animate([{transform:'scale(.5) rotate(-18deg)'},{transform:'none'}],{duration:380,easing:'cubic-bezier(.3,1.9,.5,1)'});
+  $('nt').textContent=x.t;$('na').textContent=x.w;$('open').href=x.a.href;$('plate').setAttribute('aria-valuenow',i+1);$('plate').setAttribute('aria-valuetext',`${x.m}: ${x.t}, ${x.w}`)}
+function turn(v,mute){rot=v;$('rot').setAttribute('transform',`rotate(${rot})`);
+  const k=Math.round(-rot/7.5);if(k!=tick){tick=k;if(!mute&&ac)note(k,ac.currentTime+.01)}
+  const i=((Math.round(-rot/30)%12)+12)%12;if(i!=cur){pick(i);if(!mute)buzz(8)}}
+function hand(){if(B.contains('play')){B.remove('play');$('snd').textContent='Darle al play';clearInterval(timer)}try{wake()}catch(e){}cancelAnimationFrame(raf)}
+function glide(to){if(calm)return turn(to);const a=rot,t0=performance.now(),T=Math.min(1600,380+Math.abs(to-a)*5);
+  const f=t=>{const u=Math.min(1,Math.max(0,(t-t0)/T));turn(a+(to-a)*(1-(1-u)**3));if(u<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+const ang=e=>{const q=$('plate').getBoundingClientRect();return Math.atan2(e.clientY-q.top-q.height/2,e.clientX-q.left-q.width/2)*57.2958},
+ nudge=n=>{hand();glide(-(Math.round(-rot/30)+n)*30)};
+$('plate').onpointerdown=e=>{hand();$('plate').setPointerCapture(e.pointerId);grip={a:ang(e),t:e.timeStamp,go:0};vel=0};
+$('plate').onpointermove=e=>{if(!grip)return;const a=ang(e),d=((a-grip.a+540)%360)-180,dt=Math.max(1,e.timeStamp-grip.t);vel=vel*.6+d/dt*.4;grip.go+=Math.abs(d);grip.a=a;grip.t=e.timeStamp;turn(rot+d)};
+$('plate').onpointerup=e=>{if(!grip)return;const tap=grip.go<3,a=grip.a,idle=e.timeStamp-grip.t>90;grip=null;
+  glide(Math.round((tap?rot-(((a+90+540)%360)-180):rot+(idle?0:Math.max(-360,Math.min(360,vel*320))))/30)*30)};
+$('plate').onpointercancel=()=>{grip=null;glide(Math.round(rot/30)*30)};
+$('plate').onkeydown=e=>{const n={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(n){e.preventDefault();nudge(n)}};
+$('prev').onclick=()=>nudge(-1);$('nxt').onclick=()=>nudge(1);turn(0,true);
+
+/* Nieve en la portada */
+if(!calm)for(let i=0;i<34;i++){const e=document.createElement('i'),w=4+Math.random()*9;e.className='snow';e.style.cssText=`left:${Math.random()*100}%;width:${w}px;height:${w}px;--x:${Math.random()*80-40}px;animation-duration:${15-w+Math.random()*4}s;animation-delay:-${Math.random()*15}s`;$('flood').after(e)}
+
+/* Corazones al llegar a la carta */
+let loved=false;
+const seen=new IntersectionObserver(es=>{if(loved||calm||!es.some(e=>e.isIntersecting))return;loved=true;
+  for(let i=0;i<22;i++){const e=document.createElement('i');e.className='bit';e.innerHTML='<svg viewBox="0 0 24 22" width="100%"><path d="M12 22C-6 9 3-3 12 5c9-8 18 4 0 17z" fill="'+['#ff6fa5','#ff2e63','#fff'][i%3]+'"/></svg>';
+    e.style.cssText=`left:${Math.random()*96}%;top:100%;width:${18+Math.random()*26}px`;$('note').append(e);
+    e.animate([{transform:'none',opacity:1},{transform:`translate(${Math.random()*80-40}px,-${$('note').offsetHeight+60}px) rotate(${Math.random()*60-30}deg)`,opacity:1}],{duration:2600+Math.random()*2200,delay:i*90,easing:'ease-out',fill:'backwards'}).onfinish=()=>e.remove()}},{threshold:.35});
+seen.observe($('note'));
+$('again').onclick=()=>{play(false);scrollTo(0,0);B.remove('open','loose');flaps.forEach(f=>f.classList.remove('torn'));loved=false;cancelAnimationFrame(raf);turn(0,true);step=0;$('after').hidden=true;$('snd').hidden=true;$('pack').setAttribute('aria-label','Soltar el lazo del regalo');say('Mi Cuñaaa Cartameña 💕💕','Esto es para ti. Sí, tiene forma de disco. No, no es un disco.','Tirar del lazo')};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&B.contains('play'))play(false)});
 }
 </script>
