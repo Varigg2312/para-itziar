@@ -128,8 +128,8 @@ li span:last-child{flex:none;color:#c9c1d8;text-align:right}
     <b id="tag">Itziar</b>
   </button>
   <div id="say" aria-live="polite">
-    <h1 id="t">Itziar, esto es para ti</h1>
-    <p id="s">Sí, tiene forma de disco. No, no es un disco.</p>
+    <h1 id="t">Mi Cuñaaa Cartameña 💕💕</h1>
+    <p id="s">Esto es para ti. Sí, tiene forma de disco. No, no es un disco.</p>
     <div id="acts"><button id="go">Tirar del lazo</button><button id="snd" class="alt" hidden>Pausar</button></div>
   </div>
 </section>
@@ -171,7 +171,7 @@ li span:last-child{flex:none;color:#c9c1d8;text-align:right}
     </div>
   </div></section>
   <section id="note" class="band">
-    <div class="card"><p>Meja:</p><p>Te regalo un año entero de música: Melanie Martinez en bucle, Metrika y l0rna a todo volumen, y pop inglés del que te deja mirando por la ventana.</p><p>Y cuando suene un temazo, me lo pasas.</p><p class="sign">Vari</p></div>
+    <div class="card"><p>Mi Cuñaaa Cartameña 💕💕</p><p>Te regalo un año entero de música: Melanie Martinez en bucle, Metrika y l0rna a todo volumen, y pop inglés del que te deja mirando por la ventana.</p><p>Y cuando suene un temazo, me lo pasas.</p><p class="sign">Tu Cuñiis 💕💕</p></div>
     <button id="again" class="alt">Volver a envolverlo</button>
   </section>
 </div>
@@ -209,7 +209,7 @@ function go(){
 $('go').onclick=go;
 $('snd').onclick=()=>play(!B.contains('play'));
 $('pack').onclick=()=>step<2?go():play(!B.contains('play'));
-$('again').onclick=()=>{play(false);scrollTo(0,0);B.remove('open','loose');step=0;$('after').hidden=true;$('snd').hidden=true;$('pack').setAttribute('aria-label','Soltar el lazo del regalo');say('Itziar, esto es para ti','Sí, tiene forma de disco. No, no es un disco.','Tirar del lazo')};
+$('again').onclick=()=>{play(false);scrollTo(0,0);B.remove('open','loose');step=0;$('after').hidden=true;$('snd').hidden=true;$('pack').setAttribute('aria-label','Soltar el lazo del regalo');say('Mi Cuñaaa Cartameña 💕💕','Esto es para ti. Sí, tiene forma de disco. No, no es un disco.','Tirar del lazo')};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&B.contains('play'))play(false)});
 }
 </script>
